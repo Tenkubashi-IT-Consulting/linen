@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }}{% if config.description %} — {{ config.description }}{% endif %}{% endblock %}
+
+{% block content %}
+
+{# ── Hero ──────────────────────────────────────────────────────── #}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <h1 id="hero-heading">{{ section.extra.hero_title | default(value=config.title) }}</h1>
+    {% if section.extra.hero_subtitle %}
+      <p class="hero-sub">{{ section.extra.hero_subtitle }}</p>
+    {% endif %}
+    <div class="hero-actions">
+      {% if section.extra.hero_cta %}
+        <a class="btn btn-primary" href="{{ section.extra.hero_cta_url | default(value='/services/') }}">
+          {{ section.extra.hero_cta }}
+        </a>
+      {% endif %}
+      {% if section.extra.hero_cta_2 %}
+        <a class="btn btn-outline" href="{{ section.extra.hero_cta_2_url | default(value='/contact/') }}">
+          {{ section.extra.hero_cta_2 }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ── Services ──────────────────────────────────────────────────── #}
+{% if section.extra.services %}
+<section class="services-section" aria-labelledby="services-heading">
+  <div class="container">
+    <h2 id="services-heading" class="section-label">
+      {% if lang == "en" %}Services{% else %}服務項目{% endif %}
+    </h2>
+    <ol class="service-list" role="list">
+      {% for s in section.extra.services %}
+      <li class="service-item">
+        <span class="service-number" aria-hidden="true">{{ s.number }}</span>
+        <div class="service-body">
+          <h3 class="service-title">{{ s.title }}</h3>
+          <p class="service-desc">{{ s.desc }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{# ── Contact CTA ───────────────────────────────────────────────── #}
+{% if section.extra.contact_cta %}
+{% set cta = section.extra.contact_cta %}
+<section class="contact-cta-section" aria-labelledby="cta-heading">
+  <div class="container contact-cta-inner">
+    <div>
+      <h2 id="cta-heading">{{ cta.heading }}</h2>
+      {% if cta.text %}<p>{{ cta.text }}</p>{% endif %}
+    </div>
+    <a class="btn btn-primary" href="{{ cta.url }}">{{ cta.label }}</a>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

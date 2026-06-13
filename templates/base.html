@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value='zh') }}" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  {# ── SEO ────────────────────────────────────────────────────── #}
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description | default(value='') }}{% endblock %}">
+  <meta name="generator" content="Zola">
+  <link rel="canonical" href="{% block canonical %}{% if current_url is defined %}{{ current_url | safe }}{% else %}{{ config.base_url }}/{% endif %}{% endblock %}">
+
+  {# ── Open Graph ──────────────────────────────────────────────── #}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{% if current_url is defined %}{{ current_url | safe }}{% else %}{{ config.base_url }}/{% endif %}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}{{ config.description | default(value='') }}{% endblock %}">
+
+  {# ── hreflang alternates ─────────────────────────────────────── #}
+  <link rel="alternate" hreflang="zh"       href="{{ config.base_url }}/">
+  <link rel="alternate" hreflang="en"       href="{{ config.base_url }}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/">
+
+  {# ── Feed ───────────────────────────────────────────────────── #}
+  <link rel="alternate" type="application/atom+xml"
+        title="{{ config.title }}"
+        href="{{ config.base_url }}{% if lang is defined and lang != config.default_language %}/{{ lang }}{% endif %}/atom.xml">
+
+  {# ── Styles ──────────────────────────────────────────────────── #}
+  <link rel="stylesheet" href="{{ config.base_url }}/main.css">
+
+  {# ── Theme flash prevention ───────────────────────────────────── #}
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') ||
+              (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  {# ── Site config for JS ──────────────────────────────────────── #}
+  <script>
+    window.SITE = {
+      lang:        "{{ lang | default(value='zh') }}",
+      defaultLang: "{{ config.default_language }}",
+      baseUrl:     "{{ config.base_url }}"
+    };
+  </script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{# ══ Skip link ════════════════════════════════════════════════════ #}
+{% if lang == "en" %}
+<a class="skip-link" href="#main-content">Skip to content</a>
+{% else %}
+<a class="skip-link" href="#main-content">跳至主要內容</a>
+{% endif %}
+
+{# ══ Header ══════════════════════════════════════════════════════ #}
+<header class="site-header" role="banner" data-pagefind-ignore>
+  <div class="container header-inner">
+
+    {# Logo #}
+    {% if lang == "en" %}
+    <a class="site-logo" href="{{ config.base_url }}/en/" aria-label="{{ config.title }} home">
+    {% else %}
+    <a class="site-logo" href="{{ config.base_url }}/" aria-label="{{ config.title }} 首頁">
+    {% endif %}
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="26" height="26">
+        <path fill="currentColor" d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7l-8 4-8-4v-7l8-4.32z"/>
+      </svg>
+      <span>{{ config.title }}</span>
+    </a>
+
+    {# Hamburger #}
+    {% if lang == "en" %}
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+    {% else %}
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="展開導覽">
+    {% endif %}
+      <span class="hamburger"></span>
+    </button>
+
+    {# Primary nav #}
+    <nav id="primary-nav" class="primary-nav"
+         aria-label="{% if lang == 'en' %}Primary navigation{% else %}主要導覽{% endif %}">
+      <ul role="list">
+        {% if lang == "en" %}
+          <li><a href="{{ config.base_url }}/en/"
+                 {% if current_path is defined and current_path == "/en/" %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ config.base_url }}/en/services/"
+                 {% if current_path is defined and current_path is starting_with("/en/services") %}aria-current="page"{% endif %}>Services</a></li>
+          <li><a href="{{ config.base_url }}/en/about/"
+                 {% if current_path is defined and current_path is starting_with("/en/about") %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{{ config.base_url }}/en/blog/"
+                 {% if current_path is defined and current_path is starting_with("/en/blog") %}aria-current="page"{% endif %}>Blog</a></li>
+          <li><a href="{{ config.base_url }}/en/contact/"
+                 {% if current_path is defined and current_path is starting_with("/en/contact") %}aria-current="page"{% endif %}>Contact</a></li>
+        {% else %}
+          <li><a href="{{ config.base_url }}/"
+                 {% if current_path is defined and current_path == "/" %}aria-current="page"{% endif %}>首頁</a></li>
+          <li><a href="{{ config.base_url }}/services/"
+                 {% if current_path is defined and current_path is starting_with("/services") %}aria-current="page"{% endif %}>服務</a></li>
+          <li><a href="{{ config.base_url }}/about/"
+                 {% if current_path is defined and current_path is starting_with("/about") %}aria-current="page"{% endif %}>關於</a></li>
+          <li><a href="{{ config.base_url }}/blog/"
+                 {% if current_path is defined and current_path is starting_with("/blog") %}aria-current="page"{% endif %}>文章</a></li>
+          <li><a href="{{ config.base_url }}/contact/"
+                 {% if current_path is defined and current_path is starting_with("/contact") %}aria-current="page"{% endif %}>聯絡</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    {# Tools #}
+    <div class="header-tools" role="toolbar"
+         aria-label="{% if lang == 'en' %}Site tools{% else %}工具列{% endif %}">
+
+      {# Search #}
+      <button class="icon-btn" id="search-toggle"
+              aria-label="{% if lang == 'en' %}Open search{% else %}開啟搜尋{% endif %}"
+              aria-expanded="false" aria-controls="search-dialog">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+
+      {# Language switcher #}
+      <div class="lang-menu" role="group" aria-label="Language">
+        <button class="icon-btn lang-btn" aria-haspopup="listbox" aria-expanded="false"
+                aria-label="Switch language">
+          <span id="lang-label">{{ lang | default(value='zh') | upper }}</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+        </button>
+        <ul class="lang-dropdown" role="listbox" aria-label="Available languages">
+          <li role="option" data-lang="zh" tabindex="0"
+              aria-selected="{% if lang == 'zh' or lang is not defined %}true{% else %}false{% endif %}">中文</li>
+          <li role="option" data-lang="en" tabindex="0"
+              aria-selected="{% if lang == 'en' %}true{% else %}false{% endif %}">English</li>
+        </ul>
+      </div>
+
+      {# Theme toggle #}
+      <button class="icon-btn theme-toggle" id="theme-toggle"
+              aria-label="{% if lang == 'en' %}Switch colour mode{% else %}切換色彩模式{% endif %}">
+        <svg class="icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM4 11H1v2h3zm9-9h-2v2.99h2zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41zM20 11v2h3v-2zm-8 7c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm-1 4h2v3h-2zm-7.45-.95l1.79-1.79-1.41-1.41-1.79 1.79z"/>
+        </svg>
+        <svg class="icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+        </svg>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+{# ══ Search dialog ════════════════════════════════════════════════ #}
+<div id="search-dialog" class="search-overlay" role="dialog" aria-modal="true"
+     aria-label="{% if lang == 'en' %}Search{% else %}搜尋{% endif %}"
+     data-pagefind-ignore hidden>
+  <div class="search-box">
+    <label for="search-input" class="sr-only">
+      {% if lang == "en" %}Search{% else %}搜尋{% endif %}
+    </label>
+    <input id="search-input" type="search" autocomplete="off"
+           placeholder="{% if lang == 'en' %}Search…{% else %}搜尋⋯{% endif %}"
+           aria-autocomplete="list" aria-controls="search-results">
+    <button class="icon-btn search-close"
+            aria-label="{% if lang == 'en' %}Close search{% else %}關閉搜尋{% endif %}">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+  </div>
+  <ul id="search-results" class="search-results" role="listbox"
+      aria-label="{% if lang == 'en' %}Search results{% else %}搜尋結果{% endif %}"></ul>
+</div>
+
+{# ══ Main content ═════════════════════════════════════════════════ #}
+<main id="main-content" tabindex="-1" data-pagefind-body>
+  {% block content %}{% endblock %}
+</main>
+
+{# ══ Footer ═══════════════════════════════════════════════════════ #}
+<footer class="site-footer" role="contentinfo" data-pagefind-ignore>
+  <div class="container footer-inner">
+    <p>© {{ now() | date(format="%Y") }} {{ config.title }}</p>
+    <nav aria-label="{% if lang == 'en' %}Footer{% else %}頁尾導覽{% endif %}">
+      <a href="{{ config.base_url }}{% if lang is defined and lang != config.default_language %}/{{ lang }}{% endif %}/atom.xml">Feed</a>
+      <a href="{{ config.base_url }}/sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="{{ config.base_url }}/js/app.js" type="module"></script>
+</body>
+</html>

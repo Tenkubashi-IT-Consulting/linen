@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ term.name }} – {{ taxonomy.name | title }} – {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>
+    <span class="taxonomy-label">{{ taxonomy.name | title }}:</span>
+    {{ term.name }}
+  </h1>
+  <div class="card-grid">
+    {% for page in term.pages %}
+    <article class="card" aria-labelledby="tx-post-{{ loop.index }}">
+      <div class="card-body">
+        <h2 id="tx-post-{{ loop.index }}" class="card-title">
+          <a href="{{ page.permalink }}">{{ page.title }}</a>
+        </h2>
+        {% if page.description %}
+          <p class="card-excerpt">{{ page.description }}</p>
+        {% endif %}
+        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+          {{ page.date | date(format="%b %d, %Y") }}
+        </time>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

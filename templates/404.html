@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if lang == "en" %}404 – Not Found{% else %}404 – 找不到頁面{% endif %} | {{ config.title }}
+{% endblock %}
+
+{% block content %}
+<div class="container error-page">
+  <p class="error-code" aria-hidden="true">404</p>
+  {% if lang == "en" %}
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has been moved.</p>
+    <a class="btn btn-primary" href="{{ config.base_url }}/en/">Go home</a>
+  {% else %}
+    <h1>找不到頁面</h1>
+    <p>您要找的頁面不存在或已移動。</p>
+    <a class="btn btn-primary" href="{{ config.base_url }}/">回首頁</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ taxonomy.name | title }} – {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>{{ taxonomy.name | title }}</h1>
+  <ul class="tag-cloud" aria-label="{{ taxonomy.name | title }} list">
+    {% for term in terms %}
+      <li>
+        <a class="chip chip-lg" href="{{ term.permalink }}">
+          {{ term.name }}
+          <span class="chip-count">({{ term.pages | length }})</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

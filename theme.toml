@@ -1,0 +1,8 @@
+[package]
+name        = "linen"
+description = "A warm, editorial Zola theme. Clean structure, restrained colour, no pill shapes."
+license     = "MIT"
+homepage    = ""
+min_version = "0.18.0"
+
+[extra]

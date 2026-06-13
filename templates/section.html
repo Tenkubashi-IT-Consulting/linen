@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} – {{ config.title }}{% endblock %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock %}
+{% block canonical %}{{ section.permalink | safe }}{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <header class="section-header">
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="section-desc">{{ section.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if section.pages | length > 0 %}
+  <div class="card-grid" role="list" aria-label="{{ section.title }}">
+    {% for page in section.pages %}
+    <article class="card" role="listitem" aria-labelledby="s-post-{{ loop.index }}">
+      <div class="card-body">
+        {% if page.extra.category %}
+          <span class="chip">{{ page.extra.category }}</span>
+        {% endif %}
+        <h2 id="s-post-{{ loop.index }}" class="card-title">
+          <a href="{{ page.permalink }}">{{ page.title }}</a>
+        </h2>
+        {% if page.description %}
+          <p class="card-excerpt">{{ page.description }}</p>
+        {% endif %}
+        <div class="card-footer">
+          <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+            {{ page.date | date(format="%Y-%m-%d") }}
+          </time>
+          {% if page.reading_time %}
+            <span>· {{ page.reading_time }} min</span>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if paginator %}
+  <nav class="pagination" aria-label="{% if lang == 'en' %}Pagination{% else %}分頁{% endif %}">
+    {% if paginator.previous %}
+      <a class="btn btn-outline" href="{{ paginator.previous }}" rel="prev">
+        {% if lang == "en" %}← Newer{% else %}← 較新{% endif %}
+      </a>
+    {% endif %}
+    <span class="pagination-info">
+      {% if lang == "en" %}Page {{ paginator.current_index }} of {{ paginator.number_pagers }}
+      {% else %}第 {{ paginator.current_index }} 頁，共 {{ paginator.number_pagers }} 頁{% endif %}
+    </span>
+    {% if paginator.next %}
+      <a class="btn btn-outline" href="{{ paginator.next }}" rel="next">
+        {% if lang == "en" %}Older →{% else %}較舊 →{% endif %}
+      </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  {% else %}
+  <p class="empty-state">
+    {% if lang == "en" %}No posts yet. Check back soon!{% else %}尚無文章。{% endif %}
+  </p>
+  {% endif %}
+
+</div>
+{% endblock %}
